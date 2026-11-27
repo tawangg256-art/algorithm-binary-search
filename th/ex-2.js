@@ -12,7 +12,22 @@
     - เมื่อ Algorithm นี้ทำงาน จะต้องเห็นผลลัพธ์ด้านล่าง
 */
 
-// Start coding here
+function updateStudentScore(studentsInfo, targetStudent, addScore) {
+    let left = 0
+    let right = targetStudent.length - 1
+    while (left <= right) {
+        let mid = Math.floor((left + right) / 2)
+        if (studentsInfo[mid].name === targetStudent) {
+            let newScore = studentsInfo[mid].score + addScore
+            return `${targetStudent} score is now ${newScore}`
+        } else if (studentsInfo[mid].name < targetStudent) {
+            left = mid + 1
+        } else {
+            right = mid - 1
+        }
+    }
+    return `Not found ${targetStudent} on the list.`
+}
 
 const studentsInfo = [
   { name: "Alice", age: 14, classNumber: 8, score: 70 },
